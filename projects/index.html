@@ -54,19 +54,8 @@
           <h1>Projects</h1>
           <p style="color:var(--muted);max-width:60ch">Open-source tools and research code in C++, R, and Python, focused on ecological modeling, population genetics, scientific AI, and reproducible workflows.</p>
 
-          <h2>Featured</h2>
+          <h2>Modeling tools &amp; methods</h2>
           <ul class="project-list">
-            <li class="card">
-              <div class="card-head">
-                <h3 class="card-title"><a href="https://alrobles.github.io/maxentcpp/">maxentcpp</a></h3>
-                <span class="lang cpp">C++</span>
-              </div>
-              <p>A header-light C++ implementation of MaxEnt for species distribution modeling — fast on real ecological datasets and embeddable in larger pipelines.</p>
-              <div class="card-links">
-                <a href="https://github.com/alrobles/maxentcpp">Source</a>
-                <a href="https://alrobles.github.io/maxentcpp/">Documentation</a>
-              </div>
-            </li>
             <li class="card">
               <div class="card-head">
                 <h3 class="card-title"><a href="https://xsdm-project.github.io/xsdm/">xsdm</a></h3>
@@ -80,24 +69,56 @@
             </li>
             <li class="card">
               <div class="card-head">
-                <h3 class="card-title"><a href="https://genominer.ecoseek.org">genominer</a></h3>
-                <span class="lang py">Python</span>
+                <h3 class="card-title"><a href="https://github.com/alrobles/xnicher">xnicher</a></h3>
+                <span class="lang r">R</span>
               </div>
-              <p>Reproducible literature mining and metadata integration for identifying population-genetic candidates with geographic data and reference genomes.</p>
+              <p>An R package for estimating ecological niche models with ellipsoidal environmental responses under an M hypothesis.</p>
               <div class="card-links">
-                <a href="https://github.com/alrobles/genominer">Source</a>
-                <a href="https://genominer.ecoseek.org">Web service</a>
+                <a href="https://github.com/alrobles/xnicher">Source</a>
               </div>
             </li>
             <li class="card">
               <div class="card-head">
-                <h3 class="card-title"><a href="https://bioclim.ecoseek.org">EcoSeek Bioclim</a></h3>
-                <span class="lang py">Python</span>
+                <h3 class="card-title"><a href="https://alrobles.github.io/maxentcpp/">maxentcpp</a></h3>
+                <span class="lang cpp">C++</span>
               </div>
-              <p>ERA5-Land bioclimatic variables for ecological and species-distribution modeling.</p>
+              <p>A header-light C++ implementation of MaxEnt for species distribution modeling — fast on real ecological datasets and embeddable in larger pipelines.</p>
               <div class="card-links">
-                <a href="https://github.com/alrobles/ecoseek-bioclim">Source</a>
-                <a href="https://bioclim.ecoseek.org">Web service</a>
+                <a href="https://github.com/alrobles/maxentcpp">Source</a>
+                <a href="https://alrobles.github.io/maxentcpp/">Documentation</a>
+              </div>
+            </li>
+            <li class="card">
+              <div class="card-head">
+                <h3 class="card-title"><a href="https://github.com/alrobles/interseekr">interseekr</a></h3>
+                <span class="lang r">R</span>
+              </div>
+              <p>Predicts potential species interactions — e.g., which hosts are susceptible to a pathogen — from positive-only records. Successor of the <a href="https://www.pnas.org/doi/full/10.1073/pnas.2122851119">PNAS 2022 ecointeraction workflow</a>, built on the xplus PU-learning and xpam distance stack.</p>
+              <div class="card-links">
+                <a href="https://github.com/alrobles/interseekr">Source</a>
+              </div>
+            </li>
+            <li class="card">
+              <div class="card-head">
+                <h3 class="card-title"><a href="https://alrobles.github.io/ancemb/">ancemb</a></h3>
+                <span class="lang r">R</span>
+              </div>
+              <p>Bayesian ancestral reconstruction of protein language-model embeddings — BM/OU phylogenetic trait models in Stan, with pure-R reference implementations.</p>
+              <div class="card-links">
+                <a href="https://github.com/alrobles/ancemb">Source</a>
+                <a href="https://alrobles.github.io/ancemb/">Documentation</a>
+                <a href="https://ancemb.ecoseek.org">Web service</a>
+              </div>
+            </li>
+            <li class="card">
+              <div class="card-head">
+                <h3 class="card-title"><a href="https://github.com/alrobles/genoaligner">genoaligner</a></h3>
+                <span class="lang cpp">C++</span>
+              </div>
+              <p>Pairwise sequence alignment on AMD and NVIDIA GPUs from a single HIP source — WFA and Smith–Waterman with score and CIGAR output, plus R bindings in genoaligner-r.</p>
+              <div class="card-links">
+                <a href="https://github.com/alrobles/genoaligner">Source</a>
+                <a href="https://github.com/alrobles/genoaligner-r">R package</a>
               </div>
             </li>
             <li class="card">
@@ -111,20 +132,103 @@
                 <a href="https://alrobles.github.io/sobol/">Documentation</a>
               </div>
             </li>
+          </ul>
+
+          <h2>Data &amp; web services</h2>
+          <ul class="project-list">
+                        <li class="card">
+              <div class="card-head">
+                <h3 class="card-title"><a href="https://phyloseek.ecoseek.org">phyloseek</a></h3>
+                <span class="lang py">Python</span>
+              </div>
+              <p>A credible-set mammal phylogeny service — posterior-tree ("forest") visualization and tree APIs for downstream ecological and evolutionary analyses.</p>
+              <div class="card-links">
+                <a href="https://phyloseek.ecoseek.org">Web service</a>
+              </div>
+            </li>
             <li class="card">
               <div class="card-head">
-                <h3 class="card-title"><a href="https://github.com/alrobles/xnicher">xnicher</a></h3>
-                <span class="lang r">R</span>
+                <h3 class="card-title"><a href="https://genoseek.ecoseek.org">genoseek</a></h3>
+                <span class="lang py">Python</span>
               </div>
-              <p>An R package for estimating ecological niche models with ellipsoidal environmental responses under an M hypothesis.</p>
+              <p>A reproducible pipeline and queryable database mining the primary literature for species with population-genetic data, georeferenced samples, and reference genomes — built for landscape-genetic and glacial-refugia studies. (Formerly genominer.)</p>
               <div class="card-links">
-                <a href="https://github.com/alrobles/xnicher">Source</a>
+                <a href="https://github.com/alrobles/genoseek">Source</a>
+                <a href="https://genoseek.ecoseek.org">Web service</a>
+              </div>
+            </li>
+            <li class="card">
+              <div class="card-head">
+                <h3 class="card-title"><a href="https://github.com/alrobles/geoseek">geoseek</a></h3>
+                <span class="lang py">Python</span>
+              </div>
+              <p>Frozen embeddings from an Earth-observation foundation model, packaged for ecological reuse — with a landscape-similarity explorer and suitability demo.</p>
+              <div class="card-links">
+                <a href="https://github.com/alrobles/geoseek">Source</a>
+                <a href="https://geodemo.ecoseek.org">Demo</a>
+              </div>
+            </li>
+            <li class="card">
+              <div class="card-head">
+                <h3 class="card-title"><a href="https://bioclim.ecoseek.org">EcoSeek Bioclim</a></h3>
+                <span class="lang py">Python</span>
+              </div>
+              <p>ERA5-Land bioclimatic variables for ecological and species-distribution modeling.</p>
+              <div class="card-links">
+                <a href="https://github.com/alrobles/ecoseek-bioclim">Source</a>
+                <a href="https://bioclim.ecoseek.org">Web service</a>
               </div>
             </li>
           </ul>
 
-          <h2>In development</h2>
+          <h2>AI &amp; scientific agents</h2>
           <ul class="project-list">
+<li class="card">
+              <div class="card-head">
+                <h3 class="card-title"><a href="https://wildseek.ecoseek.org">WildSeek</a></h3>
+                <span class="lang py">Python</span>
+              </div>
+              <p>Autonomous wildlife disease surveillance and spillover forecasting — prospective host-susceptibility scoring from geographic, Hutchinsonian-niche, and phylogenetic distances, literature-mined host–pathogen edges, HPAI spatial risk mapping, and a LoRA-distilled triage model with pre-registered predictions.</p>
+              <div class="card-links">
+                <a href="https://wildseek.ecoseek.org">Live monitor</a>
+                <a href="https://github.com/alrobles/wildseek">Source</a>
+                <a href="https://huggingface.co/datasets/alrobles/wildseek-sft">Dataset</a>
+              </div>
+            </li>
+            <li class="card">
+              <div class="card-head">
+                <h3 class="card-title"><a href="https://ecotagger.ecoseek.org">EcoTagger</a></h3>
+                <span class="lang py">Python</span>
+              </div>
+              <p>Large-scale literature annotation for ecological interactions — tiered automated tagging with a human-validation benchmark (&gt;100k verified records), a live interaction explorer, and a public triage/annotate API.</p>
+              <div class="card-links">
+                <a href="https://ecotagger.ecoseek.org">Portal</a>
+                <a href="https://huggingface.co/spaces/alrobles/ecointeraction-extractor">Extractor (HF Space)</a>
+              </div>
+            </li>
+            <li class="card">
+              <div class="card-head">
+                <h3 class="card-title"><a href="https://sciev.org">Sciev</a></h3>
+                <span class="lang py">Python</span>
+              </div>
+              <p>System-One-style decision models on a frozen masked-diffusion backbone — typed questions (choice / score) over a state are answered with calibrated probabilities in a single forward pass, no text generation. Trained on passage-grounded scientific decisions with zero-shot transfer to general classification.</p>
+              <div class="card-links">
+                <a href="https://sciev.org">Web service</a>
+                <a href="https://huggingface.co/spaces/alrobles/sciev">HF Space</a>
+                <a href="https://github.com/alrobles/sciev">Source</a>
+              </div>
+            </li>
+            <li class="card">
+              <div class="card-head">
+                <h3 class="card-title"><a href="https://ecoseek.org">EcoSeek</a></h3>
+                <span class="lang py">Python</span>
+              </div>
+              <p>A scientific agent environment for ecological and computational biology workflows — domain-specialized LLMs, 30+ ecological tools, and a secure gateway for HPC clusters.</p>
+              <div class="card-links">
+                <a href="https://ecoseek.org">About</a>
+                <a href="https://github.com/alrobles/ecoseek">Source</a>
+              </div>
+            </li>
             <li class="card">
               <div class="card-head">
                 <h3 class="card-title"><a href="https://github.com/alrobles/ecoreasoner">EcoReasoner</a></h3>

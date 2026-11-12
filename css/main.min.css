@@ -122,3 +122,7 @@ section{padding:1.5rem 0}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* Category subheads within card galleries */
+.subhead{margin:1.75rem 0 .75rem;font-size:1.15rem;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.subhead:first-of-type{margin-top:0}

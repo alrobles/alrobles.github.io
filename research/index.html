@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Research Program | Angel L. Robles</title>
+    <meta name="description" content="Research program of Ángel Luis Robles-Fernández — Quantitative, Population, and Community Ecology: environmental history, stochastic demography, species interactions, and auditable biodiversity informatics.">
+    <meta name="author" content="Ángel Luis Robles-Fernández">
+    <link rel="canonical" href="https://alrobles.github.io/research/">
+    <link rel="shortcut icon" type="image/x-icon" href="/img/favicon.ico">
+    <link rel="stylesheet" href="/css/main.min.css">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Research Program | Ángel Luis Robles-Fernández">
+    <meta property="og:description" content="Environmental history, stochastic population persistence, and ecological interaction networks — quantitative theory and open biodiversity informatics.">
+    <meta property="og:url" content="https://alrobles.github.io/research/">
+    <meta property="og:image" content="https://alrobles.github.io/img/profile.png">
+
+    <script>
+      (function(){
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="/" aria-label="Home">Angel Robles</a>
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="/research/" aria-current="page">Research</a></li>
+            <li><a href="/projects/">Projects</a></li>
+            <li><a href="/cv/cv.pdf">CV</a></li>
+            <li>
+              <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
+                <span class="moon" aria-hidden="true">&#9789;</span>
+                <span class="sun" aria-hidden="true">&#9728;</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="research-hero">
+        <div class="container">
+          <p class="eyebrow">Research Program &middot; Quantitative, Population &amp; Community Ecology</p>
+          <h1>Environmental history, persistence, and species interactions</h1>
+          <p class="research-lead">
+            The distributions and communities we observe today reflect both contemporary demography and evolutionary history: related species may retain similar performance surfaces, while populations within a species carry genetic differences reflecting past environments. My research develops quantitative approaches grounded in ecological and evolutionary theory to connect genomic, environmental, and phylogenetic data — translating heterogeneous biological records into testable predictions with quantified uncertainty.
+          </p>
+
+          <div class="metrics-strip" aria-label="Empirical and computational anchors">
+            <div class="metric-box">
+              <div class="metric-val">&minus;22% / &minus;45%</div>
+              <div class="metric-lbl">Mean / max projected range reduction when stochastic growth replaces climate means (XSDM)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">&gt;100,000</div>
+              <div class="metric-lbl">Verbatim sentence-anchored ecological interactions in EcoTagger with blind human review</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">8,014 tips</div>
+              <div class="metric-lbl">Dated mammalian phylogeny in PhyloSeek (replicate-tree uncertainty in development)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">11 on CRAN</div>
+              <div class="metric-lbl">Maintained open-source R &amp; C++ packages (~34,400 cumulative downloads)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="framework-heading">
+        <div class="container">
+          <div class="section-title">
+            <h2 id="framework-heading">Program synthesis</h2>
+            <span class="muted">Three coupled ecological axes + open ecoinformatics</span>
+          </div>
+
+          <figure class="diagram-frame">
+            <svg viewBox="0 0 880 515" role="img" aria-labelledby="svg-title svg-desc">
+              <title id="svg-title">Integrative quantitative ecology research program diagram</title>
+              <desc id="svg-desc">Three interconnected axes — Axis 1 Niche Evolution, Axis 2 Stochastic Demography and Coexistence, and Axis 3 Ecological Interaction Networks — linked horizontally by mechanistic arrows and supported beneath by an auditable biodiversity informatics foundation.</desc>
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 9 5 L 0 9 z" style="fill:var(--accent)"/>
+                </marker>
+                <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 9 5 L 0 9 z" style="fill:var(--muted)"/>
+                </marker>
+              </defs>
+
+              <!-- Top unifying banner -->
+              <rect x="16" y="12" width="848" height="46" rx="8" style="fill:var(--surface-alt);stroke:var(--border);stroke-width:1.2"/>
+              <text x="440" y="32" text-anchor="middle" style="fill:var(--accent);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em">UNIFYING QUESTION</text>
+              <text x="440" y="49" text-anchor="middle" style="fill:var(--text);font-family:var(--sans);font-size:12.5px;font-weight:600">Given fluctuating environmental sequences rather than static means, which populations and species combinations persist?</text>
+
+              <!-- AXIS 1 CARD -->
+              <rect x="16" y="76" width="262" height="266" rx="9" style="fill:var(--surface);stroke:var(--border);stroke-width:1.4"/>
+              <rect x="16" y="76" width="262" height="6" rx="3" style="fill:var(--accent)"/>
+              <text x="32" y="101" style="fill:var(--accent);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em">AXIS 1 &middot; NICHE EVOLUTION</text>
+              <text x="32" y="121" style="fill:var(--text);font-family:var(--sans);font-size:14px;font-weight:700">How evolutionary history</text>
+              <text x="32" y="138" style="fill:var(--text);font-family:var(--sans);font-size:14px;font-weight:700">shapes environmental niches</text>
+
+              <!-- Mini visual 1: phylogenetic tree -> diverging response ellipses -->
+              <rect x="32" y="150" width="230" height="82" rx="6" style="fill:var(--surface-alt);stroke:var(--border);stroke-width:1"/>
+              <path d="M 48 188 L 70 188 M 70 166 L 70 210 M 70 166 L 94 166 M 70 210 L 86 210 M 86 198 L 86 218 M 86 198 L 104 198 M 86 218 L 104 218" style="fill:none;stroke:var(--muted);stroke-width:1.7;stroke-linecap:round"/>
+              <circle cx="70" cy="188" r="3.2" style="fill:var(--accent)"/>
+              <ellipse cx="168" cy="172" rx="33" ry="11.5" transform="rotate(-10 168 172)" style="fill:none;stroke:var(--accent);stroke-width:1.8"/>
+              <ellipse cx="192" cy="193" rx="27" ry="10.5" transform="rotate(13 192 193)" style="fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 2"/>
+              <ellipse cx="160" cy="206" rx="21" ry="9" style="fill:none;stroke:var(--accent);stroke-width:1.3;opacity:.75"/>
+              <text x="147" y="228" text-anchor="middle" style="fill:var(--muted);font-family:var(--mono);font-size:9px">BM / OU evolving niche ellipsoids</text>
+
+              <text x="32" y="251" style="fill:var(--text);font-family:var(--sans);font-size:11.5px">&bull; Conserved response vs. accessible</text>
+              <text x="41" y="266" style="fill:var(--text);font-family:var(--sans);font-size:11.5px">environment (M) &amp; sampling bias</text>
+              <text x="32" y="284" style="fill:var(--text);font-family:var(--sans);font-size:11.5px">&bull; Withheld-record &amp; clade simulations</text>
+              <text x="32" y="302" style="fill:var(--text);font-family:var(--sans);font-size:11.5px">&bull; Quaternary stability &rarr; pop-gen (SPA)</text>
+              <text x="32" y="327" style="fill:var(--accent);font-family:var(--mono);font-size:10.2px;font-weight:600">arfun &middot; xnicher &middot; Ecography 2025</text>
+
+              <!-- AXIS 2 CARD -->
+              <rect x="309" y="76" width="262" height="266" rx="9" style="fill:var(--surface);stroke:var(--border);stroke-width:1.4"/>
+              <rect x="309" y="76" width="262" height="6" rx="3" style="fill:var(--accent)"/>
+              <text x="325" y="101" style="fill:var(--accent);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em">AXIS 2 &middot; STOCHASTIC DEMOGRAPHY</text>
+              <text x="325" y="121" style="fill:var(--text);font-family:var(--sans);font-size:14px;font-weight:700">Performance curves, persistence</text>
+              <text x="325" y="138" style="fill:var(--text);font-family:var(--sans);font-size:14px;font-weight:700">&amp; multi-species coexistence</text>
+
+              <!-- Mini visual 2: asymmetric concave performance curves + fluctuating env -->
+              <rect x="325" y="150" width="230" height="82" rx="6" style="fill:var(--surface-alt);stroke:var(--border);stroke-width:1"/>
+              <line x1="340" y1="218" x2="540" y2="218" style="stroke:var(--border);stroke-width:1.2"/>
+              <!-- Broad curve -->
+              <path d="M 345 216 Q 430 152 532 216" style="fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 2"/>
+              <!-- Narrow concave asymmetric curve -->
+              <path d="M 372 216 C 402 214, 422 158, 442 162 C 458 165, 472 212, 495 216" style="fill:none;stroke:var(--accent);stroke-width:2.1"/>
+              <line x1="440" y1="156" x2="440" y2="218" style="stroke:var(--accent);stroke-width:1;stroke-dasharray:2 2"/>
+              <text x="442" y="229" text-anchor="middle" style="fill:var(--muted);font-family:var(--mono);font-size:9px">p(t+1) = &lambda;(t)p(t) &middot; E[ln &lambda;(t)]</text>
+
+              <text x="325" y="251" style="fill:var(--text);font-family:var(--sans);font-size:11.5px">&bull; Nonlinear averaging across concave</text>
+              <text x="334" y="266" style="fill:var(--text);font-family:var(--sans);font-size:11.5px">curves lowers long-run growth</text>
+              <text x="325" y="284" style="fill:var(--text);font-family:var(--sans);font-size:11.5px">&bull; Experimental vital-rate priors</text>
+              <text x="325" y="302" style="fill:var(--text);font-family:var(--sans);font-size:11.5px">&bull; Next: ordering, stage &amp; invasion rate</text>
+              <text x="325" y="327" style="fill:var(--accent);font-family:var(--mono);font-size:10.2px;font-weight:600">xsdm &middot; xsdmbayes &middot; bioRxiv</text>
+
+              <!-- AXIS 3 CARD -->
+              <rect x="602" y="76" width="262" height="266" rx="9" style="fill:var(--surface);stroke:var(--border);stroke-width:1.4"/>
+              <rect x="602" y="76" width="262" height="6" rx="3" style="fill:var(--accent)"/>
+              <text x="618" y="101" style="fill:var(--accent);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em">AXIS 3 &middot; INTERACTION NETWORKS</text>
+              <text x="618" y="121" style="fill:var(--text);font-family:var(--sans);font-size:14px;font-weight:700">Ancestry vs. encounter in</text>
+              <text x="618" y="138" style="fill:var(--text);font-family:var(--sans);font-size:14px;font-weight:700">community networks</text>
+
+              <!-- Mini visual 3: bipartite network with observed solid + PU dashed edges -->
+              <rect x="618" y="150" width="230" height="82" rx="6" style="fill:var(--surface-alt);stroke:var(--border);stroke-width:1"/>
+              <line x1="666" y1="167" x2="792" y2="167" style="stroke:var(--accent);stroke-width:1.8"/>
+              <line x1="666" y1="167" x2="792" y2="191" style="stroke:var(--accent);stroke-width:1.5"/>
+              <line x1="666" y1="191" x2="792" y2="191" style="stroke:var(--accent);stroke-width:1.8"/>
+              <line x1="666" y1="191" x2="792" y2="215" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 3"/>
+              <line x1="666" y1="215" x2="792" y2="215" style="stroke:var(--accent);stroke-width:1.8"/>
+              <line x1="666" y1="215" x2="792" y2="167" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 3"/>
+              <circle cx="666" cy="167" r="5" style="fill:var(--accent)"/>
+              <circle cx="666" cy="191" r="5" style="fill:var(--accent)"/>
+              <circle cx="666" cy="215" r="5" style="fill:var(--accent)"/>
+              <circle cx="792" cy="167" r="5" style="fill:var(--text)"/>
+              <circle cx="792" cy="191" r="5" style="fill:var(--text)"/>
+              <circle cx="792" cy="215" r="5" style="fill:var(--text)"/>
+              <text x="729" y="228" text-anchor="middle" style="fill:var(--muted);font-family:var(--mono);font-size:9px">observed (+) vs. uncertain (U)</text>
+
+              <text x="618" y="251" style="fill:var(--text);font-family:var(--sans);font-size:11.5px">&bull; Inherited compatibility vs. shared</text>
+              <text x="627" y="266" style="fill:var(--text);font-family:var(--sans);font-size:11.5px">climate, geography &amp; sampling</text>
+              <text x="618" y="284" style="fill:var(--text);font-family:var(--sans);font-size:11.5px">&bull; Parasitic, mutualistic &amp; trophic webs</text>
+              <text x="618" y="302" style="fill:var(--text);font-family:var(--sans);font-size:11.5px">&bull; Positive&ndash;unlabeled (PU) inference</text>
+              <text x="618" y="327" style="fill:var(--accent);font-family:var(--mono);font-size:10.2px;font-weight:600">phylopred &middot; interseekr &middot; PNAS 2022</text>
+
+              <!-- Horizontal coupling arrows between the 3 axes -->
+              <line x1="279" y1="192" x2="307" y2="192" style="stroke:var(--accent);stroke-width:2" marker-end="url(#arrow)"/>
+              <line x1="572" y1="192" x2="600" y2="192" style="stroke:var(--accent);stroke-width:2" marker-end="url(#arrow)"/>
+
+              <!-- Vertical bidirectional connectors to foundation -->
+              <line x1="147" y1="382" x2="147" y2="346" style="stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 2" marker-end="url(#arrow-muted)"/>
+              <line x1="440" y1="382" x2="440" y2="346" style="stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 2" marker-end="url(#arrow-muted)"/>
+              <line x1="733" y1="382" x2="733" y2="346" style="stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 2" marker-end="url(#arrow-muted)"/>
+              <rect x="86" y="357" width="122" height="16" rx="4" style="fill:var(--surface)"/>
+              <rect x="379" y="357" width="122" height="16" rx="4" style="fill:var(--surface)"/>
+              <rect x="668" y="357" width="130" height="16" rx="4" style="fill:var(--surface)"/>
+              <text x="147" y="368" text-anchor="middle" style="fill:var(--muted);font-family:var(--mono);font-size:9px">dated clades &amp; pop-gen</text>
+              <text x="440" y="368" text-anchor="middle" style="fill:var(--muted);font-family:var(--mono);font-size:9px">annual climate &amp; PAMs</text>
+              <text x="733" y="368" text-anchor="middle" style="fill:var(--muted);font-family:var(--mono);font-size:9px">verbatim-verified edges</text>
+
+              <!-- Bottom Foundation Layer -->
+              <rect x="16" y="386" width="848" height="114" rx="9" style="fill:var(--surface-alt);stroke:var(--accent);stroke-width:1.4"/>
+              <text x="34" y="409" style="fill:var(--accent);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.07em">AUDITABLE BIODIVERSITY INFORMATICS &amp; HIGH-PERFORMANCE COMPUTING FOUNDATION</text>
+
+              <rect x="32" y="421" width="196" height="64" rx="6" style="fill:var(--surface);stroke:var(--border);stroke-width:1"/>
+              <text x="44" y="440" style="fill:var(--text);font-family:var(--mono);font-size:11px;font-weight:700">PhyloSeek &amp; GenoSeek</text>
+              <text x="44" y="456" style="fill:var(--muted);font-family:var(--sans);font-size:10.5px">8,014-tip mammal trees, GPU</text>
+              <text x="44" y="470" style="fill:var(--muted);font-family:var(--sans);font-size:10.5px">MSA (genoaligner) &amp; SRA mining</text>
+
+              <rect x="240" y="421" width="196" height="64" rx="6" style="fill:var(--surface);stroke:var(--border);stroke-width:1"/>
+              <text x="252" y="440" style="fill:var(--text);font-family:var(--mono);font-size:11px;font-weight:700">xbioclim &amp; xpam</text>
+              <text x="252" y="456" style="fill:var(--muted);font-family:var(--sans);font-size:10.5px">Year-resolved ERA5-Land series</text>
+              <text x="252" y="470" style="fill:var(--muted);font-family:var(--sans);font-size:10.5px">&amp; C++17 streaming PAM/Jaccard</text>
+
+              <rect x="448" y="421" width="196" height="64" rx="6" style="fill:var(--surface);stroke:var(--border);stroke-width:1"/>
+              <text x="460" y="440" style="fill:var(--text);font-family:var(--mono);font-size:11px;font-weight:700">EcoTagger &amp; WildSeek</text>
+              <text x="460" y="456" style="fill:var(--muted);font-family:var(--sans);font-size:10.5px">&gt;100k sentence-traced edges,</text>
+              <text x="460" y="470" style="fill:var(--muted);font-family:var(--sans);font-size:10.5px">NCBI/GBIF taxonomy &amp; QA portal</text>
+
+              <rect x="656" y="421" width="192" height="64" rx="6" style="fill:var(--surface);stroke:var(--border);stroke-width:1"/>
+              <text x="668" y="440" style="fill:var(--text);font-family:var(--mono);font-size:11px;font-weight:700">11 CRAN + Stan / C++</text>
+              <text x="668" y="456" style="fill:var(--muted);font-family:var(--sans);font-size:10.5px">Uncertainty quantification,</text>
+              <text x="668" y="470" style="fill:var(--muted);font-family:var(--sans);font-size:10.5px">held-out &amp; simulation benchmarks</text>
+            </svg>
+            <figcaption class="diagram-caption">
+              <strong>How the three directions connect:</strong> Ancestral evolution shapes the position, breadth, and asymmetry of species' environmental response curves (<strong>Axis 1</strong>); those curves govern long-term stochastic growth rates and multi-species coexistence under fluctuating climate sequences (<strong>Axis 2</strong>); and divergent or conserved demographic responses rewire encounter opportunities and specialization across ecological interaction networks (<strong>Axis 3</strong>). Every test rests on open, versioned data and software where primary records remain auditable.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="axes-heading">
+        <div class="container">
+          <div class="section-title">
+            <h2 id="axes-heading">Core research directions</h2>
+          </div>
+
+          <div class="axes-grid">
+            <article class="axis-card">
+              <div class="axis-num">Direction 01 &middot; Eco-Evolutionary Macroecology &amp; Population Genetics</div>
+              <h3>How much does evolutionary history tell us about a species' environmental niche?</h3>
+              <p>
+                Related species often occupy similar environments, yet similarity can reflect conserved physiological responses, shared accessible geography (<em>M</em>), or spatially uneven sampling. With Jorge Soberón, I co-develop <a href="https://alrobles.github.io/arfun/"><code>arfun</code></a> to model how ellipsoidal niche position and covariance evolve under Brownian Motion and Ornstein–Uhlenbeck processes along dated phylogenies. Using controlled simulations and withheld-record experiments on well-sampled clades, we quantify when relatives' information genuinely improves predictions for sparsely sampled species and when it misleads.
+              </p>
+              <p>
+                Within species, I developed the <strong>Suitability Prevalence Area (SPA)</strong> theoretical framework (<a href="https://doi.org/10.1111/ecog.07202"><em>Ecography</em>, 2025</a>; co-first author) to reconstruct where environmental suitability persisted across the Late Quaternary and link that temporal stability to standing population-genetic diversity in fragmented montane populations (<em>Sciurus aberti</em>). Developing infrastructure in <a href="https://alrobles.github.io/ancemb/"><code>ancemb</code></a> (with Henry Secaira-Morocho) and my independent <a href="https://phyloseek.ecoseek.org"><code>phyloseek</code></a> / <a href="https://alrobles.github.io/genoaligner-r/"><code>genoaligner</code></a> phylogenomic pipeline extends these comparative tests across deep clades.
+              </p>
+              <div class="axis-meta">
+                <span><strong>Tools &amp; data:</strong></span>
+                <a class="pill" href="https://alrobles.github.io/arfun/">arfun</a>
+                <a class="pill" href="https://alrobles.github.io/xnicher/">xnicher</a>
+                <a class="pill" href="https://genoseek.ecoseek.org">GenoSeek</a>
+                <a class="pill" href="https://phyloseek.ecoseek.org">PhyloSeek</a>
+                <a class="pill" href="https://alrobles.github.io/ancemb/">ancemb</a>
+              </div>
+            </article>
+
+            <article class="axis-card">
+              <div class="axis-num">Direction 02 &middot; Stochastic Population Dynamics &amp; Coexistence</div>
+              <h3>What do differences in environmental response mean for persistence and coexistence?</h3>
+              <p>
+                Standard distribution models rely on long-term climate averages, yet population trajectories respond nonlinearly to year-to-year environmental sequences. With Daniel Reuman and collaborators, I co-developed <strong>XSDM</strong> (<a href="https://doi.org/10.1101/2024.10.30.621023"><em>bioRxiv</em></a>), embedding Lewontin–Cohen stochastic demography (<em>p</em><sub><em>t</em>+1</sub> = &lambda;<sub><em>t</em></sub><em>p<sub>t</sub></em>) and long-term stochastic growth rates into geographic range modeling. Because nonlinear averaging across concave performance curves depresses long-run growth even where mean climate appears benign, accounting for interannual variability reduced projected distributions by <strong>22% on average and up to 45%</strong> across focal species.
+              </p>
+              <p>
+                Ongoing work develops Bayesian XSDM (<code>xsdmbayes</code>) informed by experimental thermal and physiological performance curves to quantify parameter and forecast uncertainty. Because the baseline model estimates single-species density-independent growth from temporal means of log-multipliers, my next theoretical and empirical steps extend the framework to <strong>temporal ordering and autocorrelation</strong>, <strong>stage-structured demography</strong>, and <strong>density-dependent low-density invasion rates</strong> — testing when response-breadth and asymmetry differences promote or erode multi-species coexistence under shared climate fluctuations.
+              </p>
+              <div class="axis-meta">
+                <span><strong>Tools &amp; data:</strong></span>
+                <a class="pill" href="https://xsdm-project.github.io/xsdm/">xsdm (CRAN)</a>
+                <span class="pill">xsdmbayes (in dev)</span>
+                <a class="pill" href="https://xbioclim.org">xbioclim.org</a>
+                <a class="pill" href="https://alrobles.github.io/maxentcpp/">maxentcpp</a>
+              </div>
+            </article>
+
+            <article class="axis-card">
+              <div class="axis-num">Direction 03 &middot; Community Assembly, Ecological Networks &amp; Ecoinformatics</div>
+              <h3>When does evolutionary ancestry explain specialization in ecological networks?</h3>
+              <p>
+                In ecological networks, narrow partner breadth can arise from conserved trait compatibility or simply from which species co-occur and are sampled together. Across wildlife host–pathogen systems (<a href="https://doi.org/10.1073/pnas.2122851119"><em>PNAS</em>, 2022</a>), ectoparasite assemblages (<a href="https://doi.org/10.1017/S0031182025100371"><em>Parasitology</em>, 2025</a>), and parasitic-plant networks (<em>Phoradendron</em>; <a href="https://doi.org/10.1002/ajb2.70025"><em>Am. J. Bot.</em>, 2025</a>), I showed that phylogenetic, environmental, and geographic distances carry system-specific explanatory weight — treating relatedness as a testable mechanistic hypothesis rather than a universal proxy.
+              </p>
+              <p>
+                Evaluating network assembly at macroecological scales requires traceable primary data and inference methods that treat unobserved pairs as uncertain rather than true negatives. I designed and maintain <a href="https://ecotagger.ecoseek.org"><strong>EcoTagger</strong></a>, which normalizes taxa against NCBI Taxonomy and the GBIF Backbone and accepts an interaction only when anchored to a verbatim sentence or table row (&gt;100,000 records across host–parasite, mutualistic, and trophic systems, audited via a blind multi-reviewer portal). On this foundation, I develop positive–unlabeled learning methods (<a href="https://cran.r-project.org/package=phylopred"><code>phylopred</code></a>, <a href="https://alrobles.github.io/xplus/"><code>xplus</code></a>, <a href="https://alrobles.github.io/xpam/"><code>xpam</code></a>, <a href="https://github.com/alrobles/interseekr"><code>interseekr</code></a>) and prospective spillover-surveillance prototypes (<a href="https://wildseek.ecoseek.org">WildSeek</a>, in development) to test how climate variability rewires encounter opportunities and context-dependent interactions.
+              </p>
+              <div class="axis-meta">
+                <span><strong>Tools &amp; data:</strong></span>
+                <a class="pill" href="https://ecotagger.ecoseek.org">EcoTagger</a>
+                <a class="pill" href="https://cran.r-project.org/package=phylopred">phylopred (CRAN)</a>
+                <a class="pill" href="https://alrobles.github.io/xplus/">xplus</a>
+                <a class="pill" href="https://alrobles.github.io/xpam/">xpam</a>
+                <a class="pill" href="https://github.com/alrobles/interseekr">interseekr</a>
+                <a class="pill" href="https://wildseek.ecoseek.org">WildSeek</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="pubs-heading">
+        <div class="container">
+          <div class="section-title">
+            <h2 id="pubs-heading">Representative publications &amp; preprints</h2>
+            <span class="muted"><a href="/cv/cv.pdf">Full publication list in CV &rarr;</a></span>
+          </div>
+
+          <ul class="pub-list">
+            <li class="pub-item">
+              <div class="pub-venue">ECOGRAPHY &middot; 2025 &middot; Co-first author</div>
+              <div class="pub-title"><a href="https://doi.org/10.1111/ecog.07202">Environmental suitability throughout the late Quaternary explains population genetic diversity</a></div>
+              <p class="pub-authors">Hernández, N.A.H.*, <strong>Robles-Fernández, Á.L.*</strong>, &amp; Upham, N. (2025). <em>Ecography</em>, 2025(3), e07202.</p>
+              <p class="pub-finding">Introduces the Suitability Prevalence Area (SPA) theoretical framework, demonstrating that Late Quaternary persistence of suitable habitat predicts contemporary genetic diversity across fragmented montane populations of <em>Sciurus aberti</em>.</p>
+            </li>
+
+            <li class="pub-item">
+              <div class="pub-venue">PNAS &middot; 2022 &middot; First author</div>
+              <div class="pub-title"><a href="https://doi.org/10.1073/pnas.2122851119">Wildlife susceptibility to infectious diseases at global scales</a></div>
+              <p class="pub-authors"><strong>Robles-Fernández, Á.L.</strong>, Santiago-Alarcón, D., &amp; Lira-Noriega, A. (2022). <em>Proceedings of the National Academy of Sciences</em>, 119(35), e2122851119.</p>
+              <p class="pub-finding">Integrates phylogenetic, environmental, and geographic distances across global host–pathogen networks (coronaviruses, West Nile virus, avian malaria), showing that the relative weight of evolutionary history vs. ecological overlap varies systematically among disease systems.</p>
+            </li>
+
+            <li class="pub-item">
+              <div class="pub-venue">BIORXIV PREPRINT &middot; v2026 &middot; Stochastic demography &amp; range forecasting</div>
+              <div class="pub-title"><a href="https://doi.org/10.1101/2024.10.30.621023">The impacts of climate variability on the niche concept and distributions of species</a></div>
+              <p class="pub-authors">Berti, E., <strong>Robles-Fernández, Á.L.</strong>, Rosenbaum, B., Peterson, T.A., Soberón, J., &amp; Reuman, D.C. (2026). <em>bioRxiv</em>, 2024.10.30.621023.</p>
+              <p class="pub-finding">Couples stochastic population growth with interannual climate time series in XSDM (implemented in the CRAN package <code>xsdm</code>); accounting for temporal variability reduces projected species distributions by 22% on average and up to 45%.</p>
+            </li>
+
+            <li class="pub-item">
+              <div class="pub-venue">AMERICAN JOURNAL OF BOTANY &amp; PARASITOLOGY &middot; 2025 &middot; Comparative interaction networks</div>
+              <div class="pub-title"><a href="https://doi.org/10.1002/ajb2.70025"><em>Phoradendron</em>–host interaction networks</a> &amp; <a href="https://doi.org/10.1017/S0031182025100371">Geographic determinants of ectoparasite species richness</a></div>
+              <p class="pub-authors">Tinoco-Domínguez et al. (2025, <em>Am. J. Bot.</em> 112:e70025) &middot; Krasnov et al. (2025, <em>Parasitology</em> 152:745–756).</p>
+              <p class="pub-finding">Extends comparative phylogenetic–environmental network inference to hemiparasitic plants and continental mammal–ectoparasite assemblages.</p>
+            </li>
+          </ul>
+
+          <div class="cta-banner">
+            <p><strong>Open science &amp; teaching:</strong> As an <a href="https://education.rstudio.com/trainers/people/robles-angel/">RStudio Certified Trainer</a> and maintainer of 11 CRAN packages, I pair quantitative research with open educational tools such as <a href="https://learning.ecoseek.org">EcoSeek Learning</a>.</p>
+            <a class="btn-link" href="/cv/cv.pdf">Download current CV (PDF) &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div>&copy; <span id="year">2026</span> Ángel Luis Robles-Fernández</div>
+        <div><a href="/">Home</a> &middot; <a href="/projects/">Projects</a> &middot; <a href="/cv/cv.pdf">CV</a> &middot; <a href="https://github.com/alrobles">GitHub</a></div>
+      </div>
+    </footer>
+
+    <script>
+      (function(){
+        var root = document.documentElement;
+        var btn = document.getElementById('theme-toggle');
+        if (btn) {
+          btn.addEventListener('click', function(){
+            var current = root.getAttribute('data-theme');
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (!current) current = prefersDark ? 'dark' : 'light';
+            var next = current === 'dark' ? 'light' : 'dark';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (e) {}
+          });
+        }
+        var y = document.getElementById('year');
+        if (y) y.textContent = new Date().getFullYear();
+      })();
+    </script>
+  </body>
+</html>

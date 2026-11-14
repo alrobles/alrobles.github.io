@@ -126,3 +126,32 @@ section{padding:1.5rem 0}
 /* Category subheads within card galleries */
 .subhead{margin:1.75rem 0 .75rem;font-size:1.15rem;font-weight:600;line-height:1.25;letter-spacing:-.01em}
 .subhead:first-of-type{margin-top:0}
+
+/* Research page */
+.research-hero{padding:2.75rem 0 1.25rem}
+.eyebrow{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:600;margin:0 0 .5rem}
+.research-lead{font-size:1.08rem;color:var(--text);max-width:72ch;margin:.75rem 0 0}
+.metrics-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin:1.5rem 0 .5rem}
+.metric-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.85rem 1rem}
+.metric-val{font-size:1.35rem;font-weight:700;color:var(--accent);line-height:1.15;letter-spacing:-.02em}
+.metric-lbl{font-size:.8rem;color:var(--muted);margin-top:.2rem;line-height:1.35}
+.diagram-frame{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.25rem 1rem;margin:1.25rem 0 1.75rem;box-shadow:var(--shadow)}
+.diagram-frame svg{width:100%;height:auto;display:block}
+.diagram-caption{font-size:.86rem;color:var(--muted);margin:.85rem 0 0;line-height:1.5;border-top:1px solid var(--border);padding-top:.75rem}
+.axes-grid{display:grid;grid-template-columns:1fr;gap:1.1rem;margin:1rem 0}
+.axis-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--radius);padding:1.25rem 1.35rem}
+.axis-num{font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);font-weight:600;margin-bottom:.25rem}
+.axis-card h3{margin:0 0 .55rem;font-size:1.18rem}
+.axis-card p{color:var(--text);font-size:.97rem;margin:0 0 .75rem}
+.axis-meta{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;padding-top:.55rem;border-top:1px solid var(--border);font-size:.83rem;color:var(--muted)}
+.pub-list{display:flex;flex-direction:column;gap:.85rem;list-style:none;padding:0;margin:1rem 0}
+.pub-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.15rem}
+.pub-venue{font-family:var(--mono);font-size:.75rem;color:var(--accent);font-weight:600;letter-spacing:.03em}
+.pub-title{font-weight:600;font-size:1rem;margin:.2rem 0 .3rem;color:var(--text)}
+.pub-authors{font-size:.88rem;color:var(--muted);margin:0 0 .45rem}
+.pub-finding{font-size:.9rem;color:var(--text);margin:0;background:var(--surface-alt);padding:.45rem .65rem;border-radius:6px;border:1px solid var(--border)}
+.cta-banner{background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.2rem;margin:1.25rem 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.cta-banner p{margin:0;font-size:.95rem}
+.btn-link{display:inline-flex;align-items:center;gap:.35rem;background:var(--accent);color:#fff!important;border:0!important;padding:.45rem .9rem;border-radius:7px;font-size:.88rem;font-weight:600;white-space:nowrap}
+.btn-link:hover{background:var(--accent-hover);color:#fff!important}
+@media (max-width:700px){.metrics-strip{grid-template-columns:repeat(2,1fr)}}

@@ -6,16 +6,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GeoSeek · plan de estudio</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 3em auto; padding: 0 1em; background: #111; color: #ddd; line-height: 1.5; }
-    h1 { color: #7fd1ae; } a { color: #f0c674; } td, th { padding: .35em .7em; border-bottom: 1px solid #333; text-align: left; vertical-align: top; }
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 3em auto; padding: 0 1em; background: #111; color: #ddd; line-height: 1.5; }
+    h1, h2 { color: #7fd1ae; } h2 { font-size: 1.2em; margin-top: 2em; }
+    a { color: #f0c674; } td, th { padding: .4em .7em; border-bottom: 1px solid #333; text-align: left; vertical-align: top; }
     table { border-collapse: collapse; width: 100%; } .muted { color: #888; font-size: .9em; }
     code { background: #222; padding: 0 .3em; }
   </style>
 </head>
 <body>
-  <h1>GeoSeek · plan de estudio</h1>
-  <p>Objetivo: poder explicar y defender cada línea de <code>geoseek</code> sin notas.
-     Método por módulo: <b>leer → explicarlo en voz alta (en inglés) → reescribir la pieza clave sin IA → flashcards</b>.</p>
+  <h1>GeoSeek · centro de estudio</h1>
+  <p>Objetivo: poder explicar, justificar y defender cada línea y cada decisión metodológica de <code>geoseek</code> sin notas.</p>
+
+  <h2>Documentos de referencia profunda</h2>
+  <table>
+    <tr><th>#</th><th>Documento</th><th>Enfoque</th></tr>
+    <tr><td>D1</td><td><a href="doc.html?f=01-recorrido-detallado">Recorrido técnico detallado (principio a fin)</a></td><td>Tensores, dimensiones, ecuaciones, archivos y flujo de <code>00</code> hasta el servidor en vivo</td></tr>
+    <tr><td>D2</td><td><a href="doc.html?f=02-paper-decisiones-metodologicas">Paper metodológico: ¿Por qué esto y no lo otro?</a></td><td>Justificación formal de las 24 decisiones de diseño (fechas, <code>cloud &lt; 40%</code>, UTM, <code>clay_nometa</code>, CV esférico, AOA, IDW, etc.) frente a sus alternativas</td></tr>
+  </table>
+
+  <h2>Diapositivas y ejercicios prácticos</h2>
   <table>
     <tr><th>#</th><th>Deck</th><th>Código</th><th>Reescribir a mano</th></tr>
     <tr><td>00</td><td><a href="deck.html?d=00-mapa">Mapa general</a></td><td>todo</td><td>Dibujar el pipeline en papel</td></tr>
@@ -24,9 +33,9 @@
     <tr><td>03</td><td><a href="deck.html?d=03-embeddings">Embeddings: el forward pass</a></td><td><code>02_embed.py</code></td><td>Forward de Clay para 1 chip</td></tr>
     <tr><td>04</td><td><a href="deck.html?d=04-evaluacion">Evaluación: probe y spatial CV</a></td><td><code>03_evaluate.py</code></td><td><b>Todo el script</b></td></tr>
     <tr><td>05</td><td><a href="deck.html?d=05-demo">El demo: similitud, IDW, suitability</a></td><td><code>05/06</code>, <code>demo/</code></td><td><code>idw_field</code></td></tr>
-    <tr><td>06</td><td><a href="deck.html?d=06-deuda">Deuda científica: dónde puede fallar</a></td><td>—</td><td>Correr B1–B6</td></tr>
-    <tr><td>07</td><td><a href="deck.html?d=07-flashcards">Flashcards de entrevista</a></td><td>—</td><td>Responder en voz alta</td></tr>
+    <tr><td>06</td><td><a href="deck.html?d=06-deuda">Deuda científica: auditoría y resultados</a></td><td><code>LOG.md</code></td><td>Revisar experimentos corridos</td></tr>
+    <tr><td>07</td><td><a href="deck.html?d=07-flashcards">Flashcards de entrevista</a></td><td>—</td><td>Responder en voz alta (inglés)</td></tr>
   </table>
-  <p class="muted">Teclas: <code>→/↓</code> avanzar · <code>Esc</code> vista general · <code>S</code> notas del orador · <code>F</code> pantalla completa.</p>
+  <p class="muted">Diapositivas: <code>→/↓</code> avanzar · <code>Esc</code> vista general · <code>S</code> notas del orador · <code>F</code> pantalla completa.</p>
 </body>
 </html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoSeek · documento de estudio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/monokai-sublime.min.css">
+  <style>
+    :root { --bg:#111315; --panel:#181b1f; --fg:#e2e6ea; --muted:#9aa2ac; --accent:#7fd1ae; --gold:#f0c674; --line:#2a2f36; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 17px/1.7 Georgia, "Source Serif 4", system-ui, serif; background: var(--bg); color: var(--fg); }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(17,19,21,.94); backdrop-filter: blur(6px);
+             border-bottom: 1px solid var(--line); padding: .6em 1.5em; font-family: system-ui, sans-serif; font-size: 14px;
+             display: flex; gap: 1.2em; align-items: center; }
+    header a { color: var(--gold); text-decoration: none; }
+    header a:hover { text-decoration: underline; }
+    main { max-width: 880px; margin: 2.2em auto 5em; padding: 0 1.4em; }
+    h1, h2, h3, h4 { font-family: system-ui, -apple-system, sans-serif; line-height: 1.3; }
+    h1 { color: var(--accent); font-size: 1.9em; border-bottom: 1px solid var(--line); padding-bottom: .35em; }
+    h2 { color: var(--accent); font-size: 1.35em; margin-top: 2.1em; border-bottom: 1px solid var(--line); padding-bottom: .2em; }
+    h3 { color: var(--gold); font-size: 1.08em; margin-top: 1.5em; }
+    a { color: var(--gold); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .86em; background: #20242a; padding: .12em .35em; border-radius: 4px; }
+    pre { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: .9em 1.1em; overflow-x: auto; }
+    pre code { background: none; padding: 0; }
+    table { border-collapse: collapse; width: 100%; margin: 1.2em 0; font-family: system-ui, sans-serif; font-size: .9em; }
+    th, td { border: 1px solid var(--line); padding: .45em .7em; text-align: left; vertical-align: top; }
+    th { background: var(--panel); color: var(--accent); }
+    blockquote { border-left: 4px solid var(--accent); margin: 1.2em 0; padding: .4em 1em; background: var(--panel); color: var(--muted); }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 2.2em 0; }
+    .mermaid { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1em; margin: 1.2em 0; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="./">← Índice de estudio</a>
+    <a href="doc.html?f=01-recorrido-detallado">Doc 01 · Recorrido detallado</a>
+    <a href="doc.html?f=02-paper-decisiones-metodologicas">Doc 02 · Paper de decisiones (¿Por qué X y no Y?)</a>
+  </header>
+  <main id="content">Cargando documento…</main>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@14.1.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/common.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+    const f = (new URLSearchParams(location.search).get('f') || '01-recorrido-detallado').replace(/[^a-z0-9-]/gi, '');
+    document.title = 'GeoSeek · ' + f;
+    fetch('docs/' + f + '.md').then(r => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(async md => {
+      // Protect display and inline LaTeX before Markdown parsing so underscores/asterisks stay intact
+      const mathBlocks = [];
+      const stash = s => { mathBlocks.push(s); return `@@MATH_${mathBlocks.length - 1}@@`; };
+      md = md.replace(/\$\$[\s\S]+?\$\$/g, stash)
+             .replace(/\$[^\$\n]+?\$/g, stash);
+
+      const el = document.getElementById('content');
+      el.innerHTML = marked.parse(md).replace(/@@MATH_(\d+)@@/g, (_, i) => mathBlocks[Number(i)]);
+
+      el.querySelectorAll('pre code.language-mermaid').forEach(code => {
+        const div = document.createElement('div');
+        div.className = 'mermaid';
+        div.textContent = code.textContent;
+        code.parentElement.replaceWith(div);
+      });
+      el.querySelectorAll('pre code').forEach(b => hljs.highlightElement(b));
+      renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ],
+        throwOnError: false
+      });
+      await mermaid.run({ nodes: el.querySelectorAll('.mermaid') });
+    }).catch(e => {
+      document.getElementById('content').textContent = 'No se pudo cargar docs/' + f + '.md (' + e.message + ')';
+    });
+  </script>
+</body>
+</html>

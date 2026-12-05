@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoSeek · plan de estudio</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 3em auto; padding: 0 1em; background: #111; color: #ddd; line-height: 1.5; }
+    h1 { color: #7fd1ae; } a { color: #f0c674; } td, th { padding: .35em .7em; border-bottom: 1px solid #333; text-align: left; vertical-align: top; }
+    table { border-collapse: collapse; width: 100%; } .muted { color: #888; font-size: .9em; }
+    code { background: #222; padding: 0 .3em; }
+  </style>
+</head>
+<body>
+  <h1>GeoSeek · plan de estudio</h1>
+  <p>Objetivo: poder explicar y defender cada línea de <code>geoseek</code> sin notas.
+     Método por módulo: <b>leer → explicarlo en voz alta (en inglés) → reescribir la pieza clave sin IA → flashcards</b>.</p>
+  <table>
+    <tr><th>#</th><th>Deck</th><th>Código</th><th>Reescribir a mano</th></tr>
+    <tr><td>00</td><td><a href="deck.html?d=00-mapa">Mapa general</a></td><td>todo</td><td>Dibujar el pipeline en papel</td></tr>
+    <tr><td>01</td><td><a href="deck.html?d=01-datos">Datos: STAC, Sentinel-2, HLS, chips</a></td><td><code>01_fetch_chips.py</code></td><td>STAC search + chip de 1 punto</td></tr>
+    <tr><td>02</td><td><a href="deck.html?d=02-foundation-models">Foundation models: ViT, MAE, Clay vs Prithvi</a></td><td><code>vendor/</code></td><td>—</td></tr>
+    <tr><td>03</td><td><a href="deck.html?d=03-embeddings">Embeddings: el forward pass</a></td><td><code>02_embed.py</code></td><td>Forward de Clay para 1 chip</td></tr>
+    <tr><td>04</td><td><a href="deck.html?d=04-evaluacion">Evaluación: probe y spatial CV</a></td><td><code>03_evaluate.py</code></td><td><b>Todo el script</b></td></tr>
+    <tr><td>05</td><td><a href="deck.html?d=05-demo">El demo: similitud, IDW, suitability</a></td><td><code>05/06</code>, <code>demo/</code></td><td><code>idw_field</code></td></tr>
+    <tr><td>06</td><td><a href="deck.html?d=06-deuda">Deuda científica: dónde puede fallar</a></td><td>—</td><td>Correr B1–B6</td></tr>
+    <tr><td>07</td><td><a href="deck.html?d=07-flashcards">Flashcards de entrevista</a></td><td>—</td><td>Responder en voz alta</td></tr>
+  </table>
+  <p class="muted">Teclas: <code>→/↓</code> avanzar · <code>Esc</code> vista general · <code>S</code> notas del orador · <code>F</code> pantalla completa.</p>
+</body>
+</html>

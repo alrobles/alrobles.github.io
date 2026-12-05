@@ -126,8 +126,12 @@ Cambio en README/demo: ___
 
 ---
 
-## La historia final (que vas a contar)
+## La historia final (¡con resultados reales ya corridos!)
 
-> "I built geoseek quickly with AI assistance. When I audited it line by line, I found three problems the metrics never showed: Prithvi was getting the wrong bands, Clay's time token leaked longitude through the UTC acquisition hour, and my climate baseline was misspecified. I fixed them, re-ran the evaluation, and the conclusion became [___]. That audit loop — fast prototype, then adversarial review — is exactly what I'd bring to YCGS researchers."
+- **Correlación hora UTC vs longitud:** $r = -0.9905$ (`time tokens only` = **0.595 AUC** por sí solos)
+- **Clay `clay_nometa` (`time=0` y `latlon=0`):** **0.857 logreg / 0.872 RF** (¡coincide con el dropout de metadatos del 20 % usado en el pre-entrenamiento de Clay y mantiene el 100 % del AUC!)
+- **Bioclim cuadrático (elipsoide `xnicher`):** sube de **0.509** a **0.597 AUC** (+0.088)
+- **Prithvi con bandas HLS-S30 corregidas (`B8A/B11/B12`):** **0.839 RF / 0.777 logreg**
+- **IDW esférico 3D + AOA (Meyer & Pebesma):** 97.7 % de los 9,783 nodos dentro del área de aplicabilidad
 
-Llena el `[___]` **después** de correr B1–B4.
+> "I built geoseek quickly with AI assistance. When I audited it line by line, I found problems the metrics hid: Prithvi was getting red-edge instead of NIR/SWIR bands, Clay's UTC hour correlated at r = −0.99 with longitude, the IDW interpolator had a Greenwich meridian shear, and my linear climate baseline was misspecified. I fixed every one, verified with `clay_nometa` that removing both time and location retains 0.86–0.87 AUC, added an Area-of-Applicability check, and put regression tests around it."

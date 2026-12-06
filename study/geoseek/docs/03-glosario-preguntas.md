@@ -148,3 +148,42 @@ Sin embargo, el ecosistema geoespacial de **R** sí tiene todas las piezas alred
 
 > **Ángulo estratégico para tu entrevista en Yale (tú mantienes 10 paquetes CRAN):**  
 > Muchos profesores de ecología, economía y salud pública en Yale trabajan en R (`sf`, `terra`, `fixest`, `CAST`), pero los EO foundation models están en Python. Un paquete ligero en R (o plantilla de YCGS) que conecte `sf`/`terra` + `rstac` con embeddings vía GeoParquet o un puente limpio a `terratorch`/`ONNX` resuelve exactamente el cuello de botella de adopción en el campus.
+
+
+---
+
+## 6. ¿Cuáles son los paquetes principales de Python para GeoAI y Foundation Models? ¿Están en GitHub?
+
+**Sí, prácticamente todo el stack moderno de GeoAI en Python es 100 % código abierto en GitHub** (y los pesos viven en **Hugging Face**). Se organiza en **cuatro capas** muy claras (marco con ✔ los que ya usas dentro de `geoseek`):
+
+### Capa 1 · Modelos Fundacionales y Deep Learning Geoespacial
+| Paquete | Repositorio en GitHub | Quién lo mantiene / Para qué sirve |
+|---|---|---|
+| **`terratorch`** | `https://github.com/torchgeo/terratorch` | Creado por IBM/NASA y hoy bajo la organización **TorchGeo** (PyTorch Foundation). Es el **estándar actual** para cargar, hacer *fine-tuning*, segmentación (UperNet/UNet) y LoRA con **Prithvi-EO-2.0**, **TerraMind**, **Clay** y **SatMAE** sobre PyTorch Lightning |
+| **`torchgeo`** | `https://github.com/torchgeo/torchgeo` | Iniciado en Microsoft AI for Good (~4.3k ★). Es el equivalente a `torchvision` para satélites: muestreadores espaciales (`GeoDataset`, `RandomGeoSampler` que cruza tiles sin recortar archivos a mano), transformaciones multiespectrales y modelos pre-entrenados |
+| **`claymodel`** ✔ | `https://github.com/Clay-foundation/model` | Implementación oficial de **Clay v1.5** (`Encoder`, `DynamicEmbedding` por longitud de onda, exportador ONNX). Pesos en Hugging Face: `made-with-clay/Clay` |
+| **Prithvi-EO-2.0** ✔ | Código y pesos en Hugging Face (`ibm-nasa-geospatial/Prithvi-EO-2.0-300M`) e integrado nativamente en `terratorch` | Implementación `prithvi_mae.py` (NASA + IBM). En `geoseek` vendoreaste `prithvi_mae.py` directo desde su repositorio oficial de HF |
+| **`geoai`** | `https://github.com/opengeos/geoai` | Paquete de alto nivel (Qiusheng Wu, Univ. of Tennessee, ~3.5k ★) que envuelve segmentación satelital, SAM geoespacial, detección de objetos y flujos docentes listos para talleres |
+
+### Capa 2 · Catálogos STAC y Cubos de Datos en la Nube (sin bajar escenas enteras)
+| Paquete | Repositorio en GitHub | Rol en el pipeline |
+|---|---|---|
+| **`pystac-client`** ✔ | `https://github.com/stac-utils/pystac-client` | Cliente estándar para buscar colecciones e ítems en cualquier API STAC (Planetary Computer, Earth Search AWS, NASA CMR-STAC) |
+| **`planetary-computer`** ✔ | `https://github.com/microsoft/PlanetaryComputerExamples` (`planetary-computer-sdk-for-python`) | Firma automáticamente las URLs de Azure Blob Storage (`sign_inplace`) para leer COGs gratis |
+| **`stackstac`** ✔ / **`odc-stac`** | `https://github.com/gjoseph92/stackstac` · `https://github.com/opendatacube/odc-stac` | Convierte ítems STAC en cubos `xarray` perezosos (*lazy* sobre Dask) reproyectados al vuelo (p. ej. a UTM). Nota técnica útil: `odc-stac` (Open Data Cube) es el reemplazo moderno más mantenido cuando `stackstac` da fricciones con versiones nuevas de `pandas`/`numpy` |
+
+### Capa 3 · Rasters, Vectores y Geometría Base (el equivalente a `terra` + `sf` de R)
+| Paquete en Python | Equivalente mental en R | Repositorio en GitHub |
+|---|---|---|
+| **`rasterio`** + **`rioxarray`** ✔ | `terra` / `stars` | `https://github.com/rasterio/rasterio` · `https://github.com/corteva/rioxarray` |
+| **`xarray`** + **`zarr`** | `stars` / `gdalcubes` | `https://github.com/pydata/xarray` · `https://github.com/zarr-developers/zarr-python` |
+| **`geopandas`** + **`shapely`** | `sf` + `geos` | `https://github.com/geopandas/geopandas` · `https://github.com/shapely/shapely` |
+| **`pyproj`** | `sf::st_transform` (PROJ) | `https://github.com/pyproj4/pyproj` |
+
+### Capa 4 · Validación Espacial y ML Tabular encima de Embeddings
+| Paquete | Repositorio en GitHub | Rol |
+|---|---|---|
+| **`scikit-learn`** ✔ | `https://github.com/scikit-learn/scikit-learn` | Probes lineales (`LogisticRegression`), `RandomForest`, `StandardScaler`, métricas |
+| **`verde`** / **`spacv`** | `https://github.com/fatiando/verde` | Bloques de validación cruzada espacial (`BlockKFold`) e interpolación geofísica en Python (equivalente parcial a `blockCV` de R) |
+
+> **Tip de oro para la entrevista en Yale:** mencionar que **`TerraTorch` pasó a vivir bajo la organización `torchgeo/terratorch`** unificando los modelos de IBM/NASA (Prithvi, TerraMind) y Clay sobre `TorchGeo` demuestra que sigues el estado real del ecosistema en 2026 y sabes qué stack estandarizar para un centro universitario.

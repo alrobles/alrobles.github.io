@@ -129,3 +129,22 @@ Cuando asesores a un investigador en Yale, elegirás uno de estos **tres modos d
    - **Cómo:** o bien precalculas los embeddings una vez a `.npz` / Parquet / STAC-geoparquet (latencia de ~1 ms sin PyTorch en el servidor), o bien exportas el encoder con `claymodel.finetune.embedder.factory --onnx` para servirlo en ONNX Runtime.
 
 > **Frase en inglés (entrevista):** *"In practice, both models are operated in three modes depending on the researcher's problem: first, frozen scene-level embeddings—normalizing chips with pretraining band stats, passing wavelengths and GSD to Clay or 6-band HLS cubes to Prithvi, and mean-pooling patch tokens for lightweight probes or k-NN search on CPU; second, dense pixel-level tasks via TerraTorch, reshaping intermediate patch tokens into 2D feature maps under a UperNet decoder with frozen weights or LoRA on GPU; and third, zero-model serving by precomputing normalized embeddings so web tools run as fast matrix-vector products."*
+
+
+---
+
+## 5. ¿Existen paquetes nativos de R (CRAN) para trabajar directamente con Clay o Prithvi?
+
+**No existen paquetes nativos en CRAN para cargar ni ejecutar Clay o Prithvi.** Todo el ecosistema de *Geospatial Foundation Models* (`claymodel`, `terratorch` de IBM/NASA y `torchgeo` de Microsoft) vive exclusivamente en **Python / PyTorch**.
+
+Sin embargo, el ecosistema geoespacial de **R** sí tiene todas las piezas alrededor (STAC, cubos de datos y validación espacial), y existen **cuatro patrones reales** para usarlos desde R —algo clave para asesorar investigadores de ecología, salud pública o ciencias sociales en Yale que trabajan en R:
+
+| Patrón en R | Paquetes de R involucrados | Cómo funciona y cuándo recomendarlo |
+|---|---|---|
+| **1. Consumir embeddings ya precalculados (Cero Python/GPU)** | `arrow`, `duckdb`, `sf`, `rstac` | Clay Foundation publica catálogos abiertos de embeddings en formato **GeoParquet** (p. ej. en *Source Cooperative*), y AlphaEarth está en Earth Engine (`rgee`). Desde R haces una consulta espacial con `duckdb`/`arrow` y obtienes la tabla de 1024 columnas directo en un `data.frame` |
+| **2. Arquitectura desacoplada R ↔ CLI Python (el patrón de GeoSeek)** | `xnicher`, `terra`, `sf`, **`blockCV`**, **`CAST`** | R prepara el diseño muestral (`00_export_points.R`), delega a un script reproducible en Python solo el paso pesado (`STAC` + `ViT`), y R retoma la matriz de embeddings para modelado estadístico (`mgcv`, `glmnet`), bloques espaciales (`blockCV`) o el cálculo original de **Area of Applicability (`CAST::aoa()`)** de Hanna Meyer |
+| **3. Puente directo en memoria con `reticulate`** | `reticulate`, `terra` | R levanta un entorno virtual de Python (`use_virtualenv()`), importa `torch` y `terratorch` (`terratorch$BACKBONE_REGISTRY`) o `claymodel`, convierte un `SpatRaster` de `terra` a `numpy` array y recibe el vector de vuelta en la misma sesión de RStudio/Positron |
+| **4. Alternativa 100 % nativa en R (sin Clay/Prithvi)** | **`sits`**, `rstac`, `gdalcubes`, `torch`, `luz` | El paquete **`sits`** (en CRAN, INPE) construye cubos STAC desde Planetary Computer/AWS y entrena redes profundas nativas sobre `torch` en R (LibTorch en C++, sin Python), como `sits_tempcnn()` o `sits_lighttae()` para series de tiempo satelitales, aunque no carga los checkpoints ViT de Clay/Prithvi |
+
+> **Ángulo estratégico para tu entrevista en Yale (tú mantienes 10 paquetes CRAN):**  
+> Muchos profesores de ecología, economía y salud pública en Yale trabajan en R (`sf`, `terra`, `fixest`, `CAST`), pero los EO foundation models están en Python. Un paquete ligero en R (o plantilla de YCGS) que conecte `sf`/`terra` + `rstac` con embeddings vía GeoParquet o un puente limpio a `terratorch`/`ONNX` resuelve exactamente el cuello de botella de adopción en el campus.

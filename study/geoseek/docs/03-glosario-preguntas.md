@@ -77,3 +77,55 @@ Cuando en inferencia pasas un chip completo (sin tapar nada), salen $1 + L$ vect
 2. **En GeoSeek usamos $T = 1$ (una sola fecha):** es decir, evaluamos a Clay en su terreno fuerte (alta resolución espacial y espectral en una fecha) mientras dejamos apagada la principal ventaja de diseño de Prithvi (apilar 4 estaciones del año en un cubo espacio-temporal).
 
 > **Frase en inglés (entrevista):** *"Clay's 80-meter tokens are 36 times finer in area than Prithvi's 480-meter tokens and include the three Sentinel-2 red-edge bands, which resolves smallholder pastures and forest edges—likely explaining Clay's edge on our single-date cattle-tick task. The trade-off is grain versus extent, time, and quadratic attention cost: Prithvi covers nearly 7× more landscape area per chip, runs ~6× faster at single-date inference because 197 tokens require 27× fewer attention pairs than 1,025, and was built to spend its token budget across four seasonal timestamps on the harmonized Landsat–Sentinel archive."*
+
+
+---
+
+## 4. ¿Cómo se operan en la práctica Clay y Prithvi?
+
+Operar cualquiera de los dos modelos consiste en cumplir estrictamente su **contrato de entrada** (bandas, resolución, normalización y tensores auxiliares), ejecutar el *forward pass* en PyTorch y elegir qué hacer con los tokens de salida según la tarea científica.
+
+### A. Receta operativa lado a lado (exactamente como en `02_embed.py`)
+
+| Paso operativo | **Clay v1.5** | **Prithvi-EO-2.0-300M** |
+|---|---|---|
+| **1. Instalación y pesos** | Paquete `claymodel` (`git+https://github.com/Clay-foundation/model.git`) + pesos `clay-v1.5.ckpt` de Hugging Face (`made-with-clay/Clay`; en GeoSeek extrajimos solo `model.encoder.*` a `clay_v15_encoder.pt`, 1.2 GB) | Archivo `prithvi_mae.py` + `config.json` + pesos `Prithvi_EO_V2_300M.pt` (1.3 GB) desde Hugging Face (`ibm-nasa-geospatial/Prithvi-EO-2.0-300M`), o vía el framework **TerraTorch** (`pip install terratorch`) |
+| **2. Preparar el cubo de píxeles** | Tensor `float32` de forma `(B, C, H, W)` (p. ej. `(B, 10, 256, 256)` en S2 a $10\text{ m}$). **Cualquier subconjunto de bandas funciona** siempre que pases sus longitudes de onda exactas | Tensor `float32` de forma `(B, 6, T, 224, 224)` (o `(B, 6, 224, 224)` si $T=1$). **Tienen que ser exactamente las 6 bandas HLS en orden**: Blue, Green, Red, Narrow NIR (`B8A`), SWIR1 (`B11`), SWIR2 (`B12`) |
+| **3. Normalización radiométrica** | Z-score por banda con `mean` y `std` de `metadata.yaml` para ese sensor (`(px - mean) / std`) | Z-score con `mean` y `std` de `config.json`, reemplazando píxeles `nodata` (`0` o `-9999`) por `1e-4` |
+| **4. Empaquetar metadatos** | Construir un diccionario **`datacube`** con 5 llaves:<br>• `pixels`: `(B, C, H, W)`<br>• `waves`: `(C,)` longitudes de onda en $\mu\text{m}$<br>• `gsd`: `(1,)` metros/píxel (p. ej. `10.0`)<br>• `time`: `(B, 4)` `[sin/cos(week), sin/cos(hour)]` (o `[0,0,0,0]`)<br>• `latlon`: `(B, 4)` `[sin/cos(lat), sin/cos(lon)]` (o `[0,0,0,0]`) | En la variante base (`300M`): **ninguno** (`coords_encoding=[]`). *(Existe una variante separada `Prithvi-EO-2.0-300M-TL` que sí recibe `temporal_coords` `[año, día_juliano]` y `location_coords` `[lat, lon]`)* |
+| **5. Congelar y poner en modo inferencia** | `emb.eval()`, `p.requires_grad = False` y contexto `with torch.no_grad():` | `enc.eval()`, `p.requires_grad = False` y `with torch.no_grad():` (descartando `encoder.pos_embed` de 4 frames si usas $T=1$) |
+| **6. Ejecutar el *forward* y extraer vectores** | `patches, _ = enc.to_patch_embed(pixels, waves)`<br>`patches = enc.add_encodings(patches, time, latlon, gsd)`<br>`tokens = enc.transformer(cat(cls, patches))` → `(B, 1025, 1024)`<br>• `tokens[:, 0]` → `emb_cls`<br>• `tokens[:, 1:].mean(1)` → `emb_mean` | `feats = enc.forward_features(pixels)` → lista de 24 tensores `(B, 197, 1024)` (uno por capa Transformer)<br>`last = feats[-1]`<br>• `last[:, 0]` → `emb_cls`<br>• `last[:, 1:].mean(1)` → `emb_mean` |
+
+### B. Mínimo código mental que debes recordar
+
+```python
+# --- CLAY v1.5 ---
+emb.eval()
+with torch.no_grad():
+    patches, _ = enc.to_patch_embed(pixels, waves)          # (B, 1024, 1024)
+    patches = enc.add_encodings(patches, time, latlon, gsd) # + pos(gsd) + meta
+    tokens = enc.transformer(torch.cat([cls, patches], 1))  # (B, 1025, 1024)
+    vec = tokens[:, 1:].mean(dim=1)                         # (B, 1024)
+
+# --- PRITHVI-EO-2.0 ---
+enc.eval()
+with torch.no_grad():
+    feats = enc.forward_features(pixels)[-1]                # (B, 197, 1024)
+    vec = feats[:, 1:].mean(dim=1)                          # (B, 1024)
+```
+
+### C. Los 3 modos de operación en un centro como Yale YCGS
+
+Cuando asesores a un investigador en Yale, elegirás uno de estos **tres modos de operación** según la tarea y el presupuesto de datos/cómputo:
+
+1. **Modo 1 · Embeddings congelados a nivel de escena/punto (*Scene-level probing & search*, CPU o GPU — lo que hace GeoSeek):**
+   - **Cuándo:** tienes decenas o pocos miles de puntos/parcelas (presencias de especies, encuestas de hogares, precios de bonos municipales) o quieres buscar paisajes análogos.
+   - **Cómo:** colapsas los parches con `mean` o `CLS` a un vector `1024-d` y entrenas encima `LogisticRegression`, `RandomForest` o haces k-NN coseno. Cero GPU requerida para entrenar.
+2. **Modo 2 · Mapas densos píxel a píxel (*Dense segmentation / regression*, requiere GPU + TerraTorch):**
+   - **Cuándo:** el investigador necesita delinear polígonos exactos (huellas de inundación, cicatrices de incendio, clasificación de cultivos o techos).
+   - **Cómo:** **NO promedias los parches**. Tomas las salidas espaciales de varias capas intermedias (p. ej., capas 6, 12, 18 y 24 usando `enc.prepare_features_for_image_model(feats)` en Prithvi, reacomodadas como mapas 2D `14×14` o `32×32`) y les conectas encima un **decoder convolucional tipo UperNet o UNet** entrenado con pérdida por píxel (usualmente vía **TerraTorch** + PyTorch Lightning, congelando el backbone o usando **LoRA**).
+3. **Modo 3 · Exportación y servicio desacoplado (ONNX / matriz precalculada):**
+   - **Cuándo:** vas a poner una herramienta web para usuarios no técnicos (como `geodemo.ecoseek.org`) o correr inferencia masiva estandarizada.
+   - **Cómo:** o bien precalculas los embeddings una vez a `.npz` / Parquet / STAC-geoparquet (latencia de ~1 ms sin PyTorch en el servidor), o bien exportas el encoder con `claymodel.finetune.embedder.factory --onnx` para servirlo en ONNX Runtime.
+
+> **Frase en inglés (entrevista):** *"In practice, both models are operated in three modes depending on the researcher's problem: first, frozen scene-level embeddings—normalizing chips with pretraining band stats, passing wavelengths and GSD to Clay or 6-band HLS cubes to Prithvi, and mean-pooling patch tokens for lightweight probes or k-NN search on CPU; second, dense pixel-level tasks via TerraTorch, reshaping intermediate patch tokens into 2D feature maps under a UperNet decoder with frozen weights or LoRA on GPU; and third, zero-model serving by precomputing normalized embeddings so web tools run as fast matrix-vector products."*

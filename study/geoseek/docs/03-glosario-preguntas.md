@@ -133,11 +133,11 @@ Cuando asesores a un investigador en Yale, elegirás uno de estos **tres modos d
 
 ---
 
-## 5. ¿Existen paquetes nativos de R (CRAN) para trabajar directamente con Clay o Prithvi?
+## 5. ¿Existen paquetes nativos de R para trabajar directamente con Clay o Prithvi?
 
-**No existen paquetes nativos en CRAN para cargar ni ejecutar Clay o Prithvi.** Todo el ecosistema de *Geospatial Foundation Models* (`claymodel`, `terratorch` de IBM/NASA y `torchgeo` de Microsoft) vive exclusivamente en **Python / PyTorch**.
+En CRAN público no existía ninguno (todo `claymodel`, `terratorch` y `torchgeo` vive en Python), **hasta `rclay` (`alrobles.github.io/rclay`)**, que acabas de construir como interfaz **100 % nativa en R sobre C++ LibTorch (`{torch}` + `{safetensors}`), cero Python**, con paridad numérica verificada frente a PyTorch (`cos >= 0.9999999`, `max |Δ| <= 2.56e-7`), pesos `fp32`/`fp16` en Hugging Face (`alrobles/clay-v1.5-safetensors`), descarga STAC (`clay_fetch_chip`), `clay_embed()` sobre `terra::SpatRaster`, `clay_embed_patches()`, `metadata = "none"` libre de fuga UTC y `clay_aoa()` (Meyer & Pebesma 2021).
 
-Sin embargo, el ecosistema geoespacial de **R** sí tiene todas las piezas alrededor (STAC, cubos de datos y validación espacial), y existen **cuatro patrones reales** para usarlos desde R —algo clave para asesorar investigadores de ecología, salud pública o ciencias sociales en Yale que trabajan en R:
+En general, existen **cinco patrones** para trabajar con EO Foundation Models desde R:
 
 | Patrón en R | Paquetes de R involucrados | Cómo funciona y cuándo recomendarlo |
 |---|---|---|
